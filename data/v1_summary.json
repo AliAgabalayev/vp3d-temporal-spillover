@@ -1,0 +1,267 @@
+{
+  "controls": {
+    "fd64_max_relative_error": 0.07051856101095769,
+    "positive_pooled_r2": 0.9976878532345576,
+    "positive_scaled_perturbation": 0.01,
+    "unconditional_time_null_auroc": 0.5
+  },
+  "inference": {
+    "paired_auroc": {
+      "MC": {
+        "ci95": [
+          -0.029419166078866604,
+          0.04630143560103005
+        ],
+        "clusters": 23,
+        "estimate": 0.00844113476108172
+      },
+      "U_lag0": {
+        "ci95": [
+          -0.03190823659410275,
+          0.09812218265842951
+        ],
+        "clusters": 23,
+        "estimate": 0.033106973032163374
+      }
+    },
+    "registered_holm": {
+      "B1": 0.4835258237088146,
+      "B2": 0.3753812309384531,
+      "B3": 0.17324133793310337
+    },
+    "t1_auroc": {
+      "ci95": [
+        0.6393528673141652,
+        0.7575338531265859
+      ],
+      "clusters": 23,
+      "estimate": 0.6984433602203756
+    }
+  },
+  "mask_counts": {
+    "count_truncated": 8,
+    "event_frames": 1811,
+    "matched_event_segments": 40,
+    "matched_frames_per_arm": 1250,
+    "placebo_frames_per_draw": 1320
+  },
+  "rate_pilot_exploratory": {
+    "30": {
+      "clusters": 15,
+      "fraction_outside_200_ms": 0.708347499370575,
+      "fraction_outside_6_frames": 0.708347499370575,
+      "sha256": "2f577b1289026f46621ca3cbbfe3296d72c6cfe22a04ef7cc7e11c3ae9a67bad",
+      "tracks": 18,
+      "windows": 135
+    },
+    "50": {
+      "clusters": 15,
+      "fraction_outside_200_ms": 0.5799143314361572,
+      "fraction_outside_6_frames": 0.709036111831665,
+      "sha256": "b65e5a37544973512ea2b60a9f683e9f91ea66ab6308eeb85fe339851fa039c3",
+      "tracks": 18,
+      "windows": 135
+    }
+  },
+  "retrospective": {
+    "B3": {
+      "auroc": {
+        "ci95": [
+          0.5557536112855339,
+          0.6909781653768645
+        ],
+        "clusters": 23,
+        "estimate": 0.6233658883311994
+      },
+      "r2": {
+        "ci95": [
+          0.09256980272943431,
+          0.18782210876986571
+        ],
+        "clusters": 23,
+        "estimate": 0.14019595574965002
+      }
+    },
+    "P_JVP": {
+      "auroc": {
+        "ci95": [
+          0.8565825416739373,
+          0.9237194567276824
+        ],
+        "clusters": 23,
+        "estimate": 0.8901509992008099
+      },
+      "r2": {
+        "ci95": [
+          0.4589179704164411,
+          0.6727248095565398
+        ],
+        "clusters": 23,
+        "estimate": 0.5658213899864905
+      }
+    },
+    "P_LTI": {
+      "auroc": {
+        "ci95": [
+          0.5887890063828931,
+          0.741194491217493
+        ],
+        "clusters": 23,
+        "estimate": 0.6649917488001931
+      },
+      "r2": {
+        "ci95": [
+          0.09991212823704011,
+          0.24663580710916794
+        ],
+        "clusters": 23,
+        "estimate": 0.17327396767310402
+      }
+    },
+    "P_band": {
+      "auroc": {
+        "ci95": [
+          0.765005762252359,
+          0.8503210977394771
+        ],
+        "clusters": 23,
+        "estimate": 0.807663429995918
+      },
+      "r2": {
+        "ci95": [
+          0.4751275370131799,
+          0.6013307140525798
+        ],
+        "clusters": 23,
+        "estimate": 0.5382291255328798
+      }
+    },
+    "P_trap": {
+      "auroc": {
+        "ci95": [
+          0.9410723216656833,
+          0.9770353385734649
+        ],
+        "clusters": 23,
+        "estimate": 0.9590538301195741
+      },
+      "r2": {
+        "ci95": [
+          0.8754322764363428,
+          0.9267379655556288
+        ],
+        "clusters": 23,
+        "estimate": 0.9010851209959858
+      }
+    }
+  },
+  "retrospective_contrasts": {
+    "A5_R2_JVP_band": {
+      "ci95": [
+        -0.054734027804413644,
+        0.10991855671163503
+      ],
+      "clusters": 23,
+      "estimate": 0.02759226445361069
+    },
+    "A6_R2_LTI_JVP": {
+      "ci95": [
+        -0.5202315148347645,
+        -0.26486332979200844
+      ],
+      "clusters": 23,
+      "estimate": -0.39254742231338646
+    },
+    "Ap3_R2_trap_JVP": {
+      "ci95": [
+        0.24576624477208703,
+        0.42476121724690347
+      ],
+      "clusters": 23,
+      "estimate": 0.33526373100949525
+    },
+    "Ap4_R2_trap_band": {
+      "ci95": [
+        0.30916363784705736,
+        0.4165483530791546
+      ],
+      "clusters": 23,
+      "estimate": 0.362855995463106
+    }
+  },
+  "source": {
+    "audit_manifest_sha256": "ac1f8d8f6d0081c026c4be876402d13ececc2a7f76ab8b32c33b2d7cd2b9c461",
+    "audit_protocol_commit": "54783f2d2e5830db8dea834d1dc8772e4e61a8b9",
+    "audit_summary_sha256": "37e448762f623434ffb91e97d62a00d4fb8b5433878361a629a2b3fee64cdfaf",
+    "local_sequence_audit_sha256": "d1dc0f8ba876d2b82ca379d33273dabf685636d082024d76a281c996973af117",
+    "registered_freeze": "aea3bab",
+    "registered_summary_sha256": "7589f37928d970469588467dcfc90681617ba493a5e530221f1f6a5383663ee2"
+  },
+  "spillover": [
+    {
+      "historical_placebo": 2.793364094166276,
+      "matched": {
+        "adjusted": {
+          "ci95": [
+            1.1700795880031931,
+            7.246701824041135
+          ],
+          "clusters": 11,
+          "estimate": 4.208390706022163
+        },
+        "placebo": 3.183697969509099,
+        "real": 7.3920886755312605
+      },
+      "registered": {
+        "bounds": [
+          5.713836091266822,
+          11.982905637633378
+        ],
+        "clusters": 15,
+        "estimate": 8.8483708644501,
+        "p_holm": 0.000199990000499975
+      },
+      "side": "pre"
+    },
+    {
+      "historical_placebo": 3.1469619649249063,
+      "matched": {
+        "adjusted": {
+          "ci95": [
+            0.6034504058480716,
+            5.2111001983815814
+          ],
+          "clusters": 10,
+          "estimate": 2.9072753021148268
+        },
+        "placebo": 3.8775119807760894,
+        "real": 6.784787282890915
+      },
+      "registered": {
+        "bounds": [
+          5.2764951357966074,
+          8.049316417944976
+        ],
+        "clusters": 13,
+        "estimate": 6.662905776870791,
+        "p_holm": 0.000199990000499975
+      },
+      "side": "post"
+    }
+  ],
+  "support": {
+    "cells": 153840,
+    "first_actor_anchors": 4,
+    "segments": 49,
+    "sequences": 23,
+    "tracklets": 35
+  },
+  "trapezoid_sensitivity": {
+    "all_gains_positive": true,
+    "first_actor_loo_range": [
+      0.3010633135684681,
+      0.3534921568274869
+    ],
+    "minimum_gain": 0.05242789149213678
+  }
+}
