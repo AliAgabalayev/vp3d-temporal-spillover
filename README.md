@@ -63,3 +63,9 @@ make test
 See [evidence and provenance](docs/evidence.md) for exact paths, the saved-input check, and interpretation. This repo contains no 3DPW assets, poses, weights, or row-level subject records. The TeX manuscript is kept separately.
 
 **References:** [VideoPose3D](https://openaccess.thecvf.com/content_CVPR_2019/html/Pavllo_3D_Human_Pose_Estimation_in_Video_With_Temporal_Convolutions_and_CVPR_2019_paper.html) · [3DPW](https://virtualhumans.mpi-inf.mpg.de/3DPW/) · [RTMPose](https://arxiv.org/abs/2303.07399).
+
+## License
+
+The original code and its documentation are available under the [MIT License](LICENSE). The bundled figures and aggregate measurements are provided as research evidence and are not licensed as software. No third-party checkpoints or dataset assets are included. The [3DPW dataset terms](https://virtualhumans.mpi-inf.mpg.de/3DPW/license.html) govern access to the underlying data.
+
+**3DPW citation:** Timo von Marcard, Roberto Henschel, Michael J. Black, Bodo Rosenhahn, and Gerard Pons-Moll. [Recovering Accurate 3D Human Pose in the Wild Using IMUs and a Moving Camera](https://openaccess.thecvf.com/content_ECCV_2018/html/Timo_von_Marcard_Recovering_Accurate_3D_ECCV_2018_paper.html). ECCV 2018.
