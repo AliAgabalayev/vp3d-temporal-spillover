@@ -5,4 +5,5 @@ replay:
 test:
 	python3 -m unittest discover -s tests -v
 verify: test replay
-	for f in protocol.png spillover.png diagnostics.png; do cmp "figures/$$f" "build/$$f"; done
+	for f in spillover.png diagnostics.png; do cmp "figures/$$f" "build/$$f"; done
+	cd figures && sha256sum -c SHA256SUMS

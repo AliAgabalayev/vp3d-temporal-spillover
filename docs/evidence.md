@@ -10,6 +10,7 @@ The main README is the report. These notes record where quantities came from and
 | `data/v1_registered_lags.json` | Eight side × lag-bin aggregates from `test/summary.json`; explicit whitelist of fields, no sequence rows or identifiers. Source hash must equal the registered summary pin. |
 | `tools/project_original.py` | Original V1 projection script. Uses local saved summaries and validates sequence totals and unweighted/pooled scores; no raw pose arrays. |
 | `src/artifact.py` | Builds the figures and tables from the pinned aggregate inputs. |
+| `figures/dev-impulse-30hz.png` | Original aggregate from `results/phase1/impulse_vp3d_30hz/joint_lag_heatmap.png`. Imported unchanged; its checksum is recorded in `figures/SHA256SUMS`. This was a synthetic-perturbation probe on development windows, not held-out validation. |
 | `src/demo.py` | Analytic five-frame toy model for the intervention and the two endpoint approximations. It does not access research data. |
 
 ## Verify against the already-computed local sources

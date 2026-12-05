@@ -7,8 +7,8 @@ from math import isclose
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INK, MUTED, PAPER = "#17232c", "#4c6171", "#f8f7f2"
-TEAL, ORANGE, RULE = "#00695e", "#b3481b", "#d8dfdb"
+INK, MUTED, PAPER = "#18181b", "#374151", "#ffffff"
+TEAL, ORANGE, RULE = "#24598e", "#ab4b17", "#d4d4d8"
 BINS = ("0-50ms", "50-200ms", "200-500ms", "500-infms")
 MODELS = {
     "B3": "Local ridge",
@@ -87,47 +87,19 @@ def figure_builder(out, s, lag):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.patches import FancyBboxPatch
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":10,"text.color":INK,
         "axes.labelcolor":INK,"axes.edgecolor":RULE,"axes.facecolor":PAPER,
         "figure.facecolor":PAPER,"xtick.color":MUTED,"ytick.color":MUTED,
         "axes.spines.top":False,"axes.spines.right":False,"axes.titleweight":"bold"})
-    def heading(fig, kicker, title, footer):
-        fig.text(.057,.925,kicker, color=TEAL, fontsize=10, weight="bold")
-        fig.text(.057,.855,title, fontsize=19, weight="bold")
-        fig.text(.057,.045,footer,color=MUTED,fontsize=8, linespacing=1.5)
     def save(fig,name):
         fig.savefig(out / name, dpi=150, metadata={"Software":"VP3D Temporal Spillover V1"})
         plt.close(fig)
     def whisk(ax,x,y,lo,hi,color=TEAL):
         ax.errorbar(x,y,xerr=[[x-lo],[hi-x]],fmt="o",color=color,capsize=4,lw=1.8,zorder=3)
 
-    fig=plt.figure(figsize=(10,3.5))
-    heading(fig,"01   /   PROTOCOL DIAGRAM","Remove the residual, keep the model fixed",
-            "Schematic, not data. The centred 243-frame window uses past and future inputs; a pre-event change is not real-time reverse causality.")
-    ax=fig.add_axes([.057,.17,.885,.61]); ax.set_xlim(0,10); ax.set_ylim(0,3); ax.axis("off")
-    for name,y,col in [("Observed input",2.03,ORANGE),("Counterfactual",.93,TEAL)]:
-        ax.text(.03,y,name,va="center",weight="bold")
-        for k in range(5):
-            x=2.15+.52*k
-            if k==2:
-                ax.add_patch(FancyBboxPatch((x-.18,y-.17),.36,.34,boxstyle="round,pad=.035",
-                             fc=col,ec="none"))
-            else:
-                ax.plot(x,y,"o",color=RULE,markersize=11)
-        ax.text(3.19,y-.44, "large residual" if y>1 else "aligned reference",ha="center",fontsize=9,color=col)
-        ax.annotate("",xy=(5.55,y),xytext=(4.67,y),arrowprops=dict(arrowstyle="->",color=MUTED,lw=1.3))
-    ax.add_patch(FancyBboxPatch((5.64,.7),1.48,1.57,boxstyle="round,pad=.12",fc="#e4ece7",ec="none"))
-    ax.text(6.38,1.5,"Same frozen\nVideoPose3D",ha="center",va="center",weight="bold")
-    ax.annotate("",xy=(7.65,1.5),xytext=(7.23,1.5),arrowprops=dict(arrowstyle="->",color=MUTED,lw=1.3))
-    ax.text(7.78,1.5,"Compare 3D outputs\nat nearby clean cells",va="center",weight="bold")
-    save(fig,"protocol.png")
-
-    fig,(ax,bx)=plt.subplots(1,2,figsize=(10,4.9),gridspec_kw={"width_ratios":[1.55,1]})
-    fig.subplots_adjust(left=.093,right=.96,top=.745,bottom=.245,wspace=.49)
-    heading(fig,"02   /   HELD-OUT V1 RESULTS","Residual removal moved nearby 3D outputs",
-            "A: each lag bin has its own support; open marks indicate insufficient near-bin support. B: post-hoc equal-count replay, Webb 95% sequence-cluster intervals.\nThe vertical guide is the original 0.5 mm threshold, not a validation gate for B. Neither panel measures increased 3D error.")
-    ax.set_title("A  Unadjusted shifts by distance",loc="left",pad=11)
+    fig,(ax,bx)=plt.subplots(2,1,figsize=(6.4,5.65),gridspec_kw={"height_ratios":[1.26,1]})
+    fig.subplots_adjust(left=.17,right=.965,top=.91,bottom=.105,hspace=.56)
+    ax.set_title("A  Unadjusted output shift",loc="left",pad=11)
     for side,col,offset,name in [("pre",TEAL,-.09,"Before event"),("post",ORANGE,.09,"After event")]:
         for i,b in enumerate(BINS):
             row=lag[side,b]; ax.scatter(i+offset,row["S_cf_mean_mm"],s=51,facecolor=col if row["interpretable"] else PAPER,
@@ -135,31 +107,29 @@ def figure_builder(out, s, lag):
     ax.set_xticks(range(4),["0–50","50–200","200–500",">500"])
     ax.set(xlabel="Distance from nearest event (ms)",ylabel="3D output change (mm)",ylim=(0,21))
     ax.grid(axis="y",color=RULE,alpha=.7); ax.legend(loc="upper right",frameon=False,fontsize=9)
-    bx.set_title("B  Matched − placebo",loc="left",pad=11)
+    bx.set_title("B  Event minus placebo",loc="left",pad=11)
     for i,d in enumerate(s["spillover"]):
         a=d["matched"]["adjusted"]; v=a["estimate"]
         whisk(bx,v,1-i,*a["ci95"],[TEAL,ORANGE][i])
         bx.text(v,1-i+.19,f"{v:.2f} mm",ha="center",weight="bold",fontsize=9)
-    bx.axvline(.5,color=MUTED,lw=1,linestyle=":")
     bx.set(xlim=(0,8),ylim=(-.42,1.48),xlabel="Paired output difference (mm)")
     bx.set_yticks([1,0],["Before","After"]); bx.grid(axis="x",color=RULE,alpha=.7)
     save(fig,"spillover.png")
 
-    fig,(ax,bx)=plt.subplots(1,2,figsize=(10,4.75),gridspec_kw={"width_ratios":[1.23,1]})
-    fig.subplots_adjust(left=.225,right=.97,top=.745,bottom=.245,wspace=.69)
-    heading(fig,"03   /   HELD-OUT V1 RESULTS","Better retrospective fit did not establish a deployable gain",
-            "A: all fit methods use annotated residuals; the two-endpoint result is an oracle. Dotted line: one-tangent target.\nB: dev-selected temporal score, post-hoc paired intervals against the indicated baselines; both include zero.")
+    fig,(ax,bx)=plt.subplots(2,1,figsize=(6.4,5.4),gridspec_kw={"height_ratios":[1.44,1]})
+    fig.subplots_adjust(left=.29,right=.96,top=.90,bottom=.12,hspace=.58)
     ax.set_title("A  Fit given the true residual",fontsize=10,loc="left",pad=11)
     for y,(k,label) in enumerate(reversed(list(MODELS.items()))):
         a=s["retrospective"][k]["r2"]; whisk(ax,a["estimate"],y,*a["ci95"],ORANGE if k=="P_trap" else TEAL)
     ax.set_yticks(range(5),list(reversed(MODELS.values())),fontsize=8)
-    ax.set(xlim=(0,1),ylim=(-.55,4.55),xlabel="Uncentered R²")
+    ax.set(xlim=(0,1),ylim=(-.55,5.15),xlabel="Uncentered R²")
     ax.axvline(.7,ls=":",lw=1,color=MUTED); ax.grid(axis="x",color=RULE,alpha=.7)
-    bx.set_title("B  No annotations at inference",fontsize=10,loc="left",pad=11)
+    ax.text(.72,4.66,"0.70 tangent target",fontsize=8,color=MUTED,ha="left")
+    bx.set_title("B  Inference-time ranking",fontsize=10,loc="left",pad=11)
     for y,k in [(1,"U_lag0"),(0,"MC")]:
         a=s["inference"]["paired_auroc"][k]; whisk(bx,a["estimate"],y,*a["ci95"])
     bx.set_yticks([1,0],["Same-frame\nJacobian","Monte Carlo"],fontsize=8)
-    bx.set(xlim=(-.055,.115),ylim=(-.55,1.55),xlabel="Paired Δ AUROC (temporal − baseline)")
+    bx.set(xlim=(-.055,.115),ylim=(-.55,1.55),xlabel="Paired Δ AUROC")
     bx.axvline(0,color=MUTED,lw=1,linestyle=":"); bx.grid(axis="x",color=RULE,alpha=.7)
     save(fig,"diagnostics.png")
 
